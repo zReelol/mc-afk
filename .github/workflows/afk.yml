@@ -1,0 +1,27 @@
+name: AFK Bot
+on:
+  schedule:
+    - cron: '*/25 * * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: afk
+  cancel-in-progress: true
+
+jobs:
+  afk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install mineflayer
+      - run: node bot.js
+        env:
+          MC_HOST: ${{ secrets.MC_HOST }}
+          MC_PORT: ${{ secrets.MC_PORT }}
+          MC_USER: ${{ secrets.MC_USER }}
+          MC_PASS: ${{ secrets.MC_PASS }}
+          MC_AUTH: ${{ secrets.MC_AUTH }}
